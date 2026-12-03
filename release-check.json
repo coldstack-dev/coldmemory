@@ -1,0 +1,133 @@
+{
+  "approvals": [
+    {
+      "scope": "tree",
+      "kind": "entropy",
+      "path": "coldmemory/benchmark.py",
+      "line": 30,
+      "column": 49,
+      "fingerprint": "17f0dc187eb957a3",
+      "source_sha256": "f1961eb4830b39849677a836287c4d1956794c343d6c26ebb273abe3c212a7a9",
+      "classification": "false-positive",
+      "reason": "Synthetic canary planted by the benchmark to prove redaction; not a real credential."
+    },
+    {
+      "scope": "tree",
+      "kind": "entropy",
+      "path": "coldmemory/benchmark.py",
+      "line": 33,
+      "column": 25,
+      "fingerprint": "f1aaf636dcc25a28",
+      "source_sha256": "f1961eb4830b39849677a836287c4d1956794c343d6c26ebb273abe3c212a7a9",
+      "classification": "false-positive",
+      "reason": "Synthetic canary planted by the benchmark to prove redaction; not a real credential."
+    },
+    {
+      "scope": "tree",
+      "kind": "assigned-secret",
+      "path": "tests/test_coldmemory.py",
+      "line": 192,
+      "column": 23,
+      "fingerprint": "4454afad8f7148fa",
+      "source_sha256": "39930d329b30892020d3ede4b32121e3d1f153558befd1a8b0a174adeeef018d",
+      "classification": "false-positive",
+      "reason": "Synthetic canary password in a redaction test; not a real credential."
+    },
+    {
+      "scope": "tree",
+      "kind": "assigned-secret",
+      "path": "tests/test_coldmemory.py",
+      "line": 816,
+      "column": 46,
+      "fingerprint": "4454afad8f7148fa",
+      "source_sha256": "39930d329b30892020d3ede4b32121e3d1f153558befd1a8b0a174adeeef018d",
+      "classification": "false-positive",
+      "reason": "Synthetic canary password in a redaction test; not a real credential."
+    },
+    {
+      "scope": "tree",
+      "kind": "assigned-secret",
+      "path": "tests/test_coldmemory.py",
+      "line": 1047,
+      "column": 69,
+      "fingerprint": "4454afad8f7148fa",
+      "source_sha256": "39930d329b30892020d3ede4b32121e3d1f153558befd1a8b0a174adeeef018d",
+      "classification": "false-positive",
+      "reason": "Synthetic canary password in a redaction test; not a real credential."
+    },
+    {
+      "scope": "tree",
+      "kind": "assigned-secret",
+      "path": "tests/test_coldmemory.py",
+      "line": 1051,
+      "column": 62,
+      "fingerprint": "4454afad8f7148fa",
+      "source_sha256": "39930d329b30892020d3ede4b32121e3d1f153558befd1a8b0a174adeeef018d",
+      "classification": "false-positive",
+      "reason": "Synthetic canary password in a redaction test; not a real credential."
+    },
+    {
+      "scope": "tree",
+      "kind": "assigned-secret",
+      "path": "tests/test_multihop_v02.py",
+      "line": 187,
+      "column": 48,
+      "fingerprint": "a4474cb3a529c1bb",
+      "source_sha256": "f7acb3ca505f47393bb51f155ac0c61366f70ff30f4890cb9852c157c5482dc1",
+      "classification": "false-positive",
+      "reason": "Redaction marker asserted in a redaction test; the text after the label is [REDACTED], not a credential."
+    },
+    {
+      "scope": "tree",
+      "kind": "assigned-secret",
+      "path": "coldmemory/adversarial_ingest_bench.py",
+      "line": 35,
+      "column": 57,
+      "fingerprint": "dc8a69d49c678e0b",
+      "source_sha256": "6094dba1e9f9c1c3c2465680fe231f40c8eb4e2a666076f6171fb9e3545d2b9a",
+      "classification": "false-positive",
+      "reason": "Literal fictional password used as a measured ingest redaction control. It has no account or service."
+    }
+  ],
+  "quickstart": [
+    {
+      "file": "README.md",
+      "line": 191,
+      "argv": [
+        "python",
+        "-m",
+        "coldmemory",
+        "--help"
+      ]
+    },
+    {
+      "file": "README.md",
+      "line": 192,
+      "argv": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "--no-compile",
+        "-r",
+        "requirements-test.txt"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "role": "tests",
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "timeout": 900
+    }
+  ],
+  "verify_tools": [
+    "git",
+    "openssl"
+  ]
+}
